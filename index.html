@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EBE9E1">
+  <meta name="description" content="Akshat Mishra — BCA student specializing in AI and Machine Learning, building skills in software engineering.">
+  <title>Akshat Mishra — Software & AI Engineering</title>
+  <style>
+    :root {
+      --tomato: #E43D12;
+      --rose: #D6536D;
+      --pink: #FFA2B6;
+      --gold: #EFB11D;
+      --paper: #EBE9E1;
+      --ink: #25211F;
+      --muted: #655F5B;
+      --white: #F8F6F0;
+      --line: rgba(37, 33, 31, .14);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--tomato); outline-offset: 5px; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+
+    .site-header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      color: var(--white); background: var(--tomato); border-radius: 50%; font-size: .75rem; letter-spacing: -.06em;
+    }
+    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav a { text-decoration: none; font-size: .82rem; font-weight: 650; color: var(--muted); }
+    .nav a:hover { color: var(--tomato); }
+    .nav .nav-cta { color: var(--ink); border: 1px solid var(--ink); padding: 9px 15px; border-radius: 999px; }
+    .nav .nav-cta:hover { color: var(--white); background: var(--ink); }
+
+    .hero { min-height: 680px; min-height: min(820px, calc(100svh - 82px)); display: grid; align-items: center; padding: 78px 0 86px; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: clamp(32px, 7vw, 100px); }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 25px; color: var(--muted); font-size: .76rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--rose); }
+    h1 { margin: 0 0 27px; font-size: clamp(4.1rem, 10vw, 8.9rem); font-weight: 900; line-height: .78; letter-spacing: -.105em; text-transform: uppercase; }
+    h1 span { display: block; }
+    h1 .surname { color: var(--tomato); margin-top: .13em; }
+    .hero-copy { max-width: 490px; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.16rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 31px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; font-size: .86rem; font-weight: 750; transition: transform .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-dark { color: var(--white); background: var(--ink); }
+    .button-dark:hover { background: var(--tomato); border-color: var(--tomato); }
+    .button-quiet { border-color: var(--line); }
+    .button-quiet:hover { background: rgba(255,255,255,.45); }
+
+    .hero-art { min-height: 455px; position: relative; display: grid; place-items: center; }
+    .art-backdrop { position: absolute; inset: 24px 20px 16px 26px; background: var(--pink); border-radius: 48% 48% 42% 46% / 42% 44% 48% 52%; transform: rotate(-7deg); }
+    .art-orbit { position: absolute; width: 330px; height: 330px; border: 1px solid rgba(37,33,31,.34); border-radius: 50%; transform: rotate(28deg) scaleY(.72); }
+    .art-orbit::before, .art-orbit::after { content: ""; position: absolute; border-radius: 50%; }
+    .art-orbit::before { width: 16px; height: 16px; top: 31px; left: 50px; background: var(--tomato); }
+    .art-orbit::after { width: 11px; height: 11px; bottom: 26px; right: 53px; background: var(--ink); }
+    .art-card { position: relative; z-index: 1; width: min(330px, 77%); min-height: 350px; padding: 27px 26px; display: flex; flex-direction: column; justify-content: space-between; background: var(--rose); color: var(--white); border-radius: 5px; box-shadow: 16px 17px 0 rgba(37,33,31,.09); transform: rotate(3deg); }
+    .art-card-top { display: flex; justify-content: space-between; align-items: flex-start; font-size: .68rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .sun { width: 98px; height: 98px; display: grid; place-items: center; align-self: center; margin: 9px 0; color: var(--ink); background: var(--gold); border-radius: 50%; font-family: var(--serif); font-size: 3.8rem; line-height: 1; }
+    .art-card-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 15px; }
+    .art-card-bottom strong { font-family: var(--serif); font-size: 2rem; line-height: .95; font-weight: 500; }
+    .art-card-bottom small { max-width: 94px; text-align: right; font-size: .68rem; line-height: 1.4; opacity: .88; }
+    .side-note { position: absolute; right: -5px; bottom: 44px; writing-mode: vertical-rl; color: var(--muted); font-size: .65rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+
+    section { scroll-margin-top: 32px; }
+    .section { padding: 104px 0; }
+    .section-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 42px; }
+    .section-kicker { margin: 0 0 10px; color: var(--rose); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { max-width: 700px; margin: 0; font-size: clamp(2.5rem, 5.4vw, 5rem); line-height: .98; letter-spacing: -.075em; }
+    .section-aside { max-width: 280px; margin: 0; color: var(--muted); font-size: .92rem; }
+
+    .about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(35px, 8vw, 120px); align-items: start; }
+    .about-stamp { min-height: 250px; padding: 27px; position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; background: var(--gold); }
+    .about-stamp::after { content: "AM"; position: absolute; right: -15px; bottom: -76px; color: rgba(37,33,31,.1); font-size: 13rem; font-weight: 900; line-height: 1; letter-spacing: -.12em; }
+    .about-stamp small { position: relative; z-index: 1; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .about-stamp strong { position: relative; z-index: 1; max-width: 180px; font-family: var(--serif); font-size: 2.35rem; line-height: 1; font-weight: 500; }
+    .about-text { padding-top: 6px; }
+    .about-text p { margin: 0 0 18px; color: var(--muted); font-size: 1.08rem; }
+    .about-text p:first-child { color: var(--ink); font-family: var(--serif); font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.2; }
+
+    .education { background: var(--paper); }
+    .education-card { display: grid; grid-template-columns: 1fr auto; gap: 24px; padding: 30px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .education-card h3 { margin: 0 0 7px; font-size: clamp(1.3rem, 2.6vw, 2rem); letter-spacing: -.045em; }
+    .education-card p { margin: 0; color: var(--muted); }
+    .education-year { align-self: start; padding: 8px 13px; color: var(--ink); background: var(--gold); border-radius: 999px; font-size: .75rem; font-weight: 800; white-space: nowrap; }
+    .education-note { margin-top: 19px !important; font-size: .88rem; }
+
+    .learning { background: var(--white); color: var(--ink); }
+    .learning .section-kicker { color: var(--rose); }
+    .learning .section-aside { color: var(--muted); }
+    .skill-group { padding: clamp(20px, 3vw, 34px); }
+    .skill-group-known { background: var(--paper); }
+    .skill-group-learning { margin-top: 18px; background: var(--pink); }
+    .skill-group-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .skill-group-title { margin: 0; color: var(--ink); font-size: .78rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .skill-group-description { margin: 0; color: var(--muted); font-size: .83rem; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .skill-group-known .skill-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .skill-card { min-height: 205px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; background: var(--white); color: var(--ink); border-top: 4px solid var(--gold); }
+    .skill-group-learning .skill-card { border-top-color: var(--tomato); }
+    .skill-number { color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .1em; }
+    .skill-card h3 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.7rem); letter-spacing: -.07em; }
+    .skill-status { display: inline-flex; width: fit-content; align-items: center; gap: 8px; padding: 7px 10px; background: var(--paper); border-radius: 999px; font-size: .7rem; font-weight: 750; }
+    .skill-group-learning .skill-status { background: #FCE3E8; }
+    .skill-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--rose); }
+
+    .projects { background: var(--white); }
+    .contact { padding: 92px 0; color: var(--white); background: var(--ink); }
+    .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .contact .section-kicker { color: var(--pink); }
+    .contact h2 { max-width: 700px; }
+    .contact p { max-width: 560px; margin: 18px 0 0; color: rgba(248,246,240,.72); }
+    .contact .button { flex: none; color: var(--ink); background: var(--gold); border-color: var(--gold); }
+    .contact .button:hover { background: var(--pink); border-color: var(--pink); }
+    .site-footer { padding: 22px 0; color: rgba(248,246,240,.65); background: var(--ink); border-top: 1px solid rgba(248,246,240,.15); font-size: .74rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    .footer-identity { display: flex; align-items: baseline; gap: 16px; }
+    .footer-identity span { color: rgba(248,246,240,.65); }
+
+    @media (max-width: 800px) {
+      .wrap { width: min(100% - 36px, 620px); }
+      .nav { gap: 17px; }
+      .nav a { font-size: .76rem; }
+      .hero { min-height: auto; padding: 72px 0 84px; }
+      .hero-grid { grid-template-columns: 1fr .78fr; gap: 20px; }
+      .hero-art { min-height: 360px; }
+      .art-backdrop { inset: 20px 12px; }
+      .art-orbit { width: 260px; height: 260px; }
+      .art-card { min-height: 280px; padding: 20px; }
+      .sun { width: 76px; height: 76px; font-size: 3rem; }
+      .art-card-bottom strong { font-size: 1.6rem; }
+      .section { padding: 78px 0; }
+      .about-grid { grid-template-columns: .8fr 1.2fr; gap: 32px; }
+      .about-stamp { min-height: 220px; }
+      .skill-card { min-height: 210px; padding: 19px; }
+      .skill-group-known .skill-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .wrap { width: calc(100% - 36px); }
+      .site-header { height: 70px; }
+      .nav { gap: 13px; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav .nav-cta { padding: 8px 12px; }
+      .hero { padding: 68px 0 62px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(4rem, 18vw, 6.6rem); }
+      .hero-art { min-height: 330px; margin-top: 9px; }
+      .art-backdrop { inset: 18px 36px; }
+      .art-card { width: min(290px, 72%); min-height: 275px; }
+      .art-orbit { width: 270px; height: 270px; }
+      .side-note { right: 6px; bottom: 28px; }
+      .section-top { display: block; margin-bottom: 30px; }
+      .section-aside { margin-top: 16px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-stamp { min-height: 200px; }
+      .education-card { grid-template-columns: 1fr; gap: 13px; }
+      .education-year { justify-self: start; grid-row: 1; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .skill-card { min-height: 176px; }
+      .contact-inner { display: block; }
+      .contact .button { margin-top: 25px; }
+      .footer-inner { display: block; }
+      .footer-inner span { display: block; margin-top: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap site-header">
+    <a class="brand" href="#top" aria-label="Akshat Mishra home">
+      <span class="brand-mark" aria-hidden="true">AM</span>
+      <span>Akshat Mishra</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#learning">Learning</a>
+      <a href="#projects">Projects</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">BCA · Artificial Intelligence &amp; Machine Learning</p>
+          <h1 id="hero-title"><span>Akshat</span><span class="surname">Mishra</span></h1>
+          <p class="hero-copy">A second-year BCA student at Galgotias University, working toward a future in software engineering and AI.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#about">Get to know me <span aria-hidden="true">↘</span></a>
+            <a class="button button-quiet" href="#learning">What I’m learning</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Software and AI learning graphic">
+          <div class="art-backdrop" aria-hidden="true"></div>
+          <div class="art-orbit" aria-hidden="true"></div>
+          <div class="art-card">
+            <div class="art-card-top"><span>Software + AI</span><span>BCA · 2028</span></div>
+            <div class="sun" aria-hidden="true">&lt;/&gt;</div>
+            <div class="art-card-bottom"><strong>Code.<br>Learn.<br>Build.</strong><small>Growing my skills in software and AI.</small></div>
+          </div>
+          <span class="side-note">Software · AI · Ideas</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-stamp" aria-label="A note about Akshat's next chapter">
+          <small>My next chapter</small>
+          <strong>Building a strong foundation.</strong>
+        </div>
+        <div class="about-text">
+          <p>I’m learning the tools and ideas behind useful software and intelligent systems.</p>
+          <p>I’m currently in my second year of a BCA program focused on AI and Machine Learning. My goal is to grow into a software engineer and AI engineer by learning the fundamentals, practicing consistently, and applying them in real projects.</p>
+          <p>I’m building my foundation now and looking forward to applying what I learn in practical work.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section education" id="education">
+      <div class="wrap">
+        <div class="section-top">
+          <div><p class="section-kicker">The foundation</p><h2>Where I’m learning.</h2></div>
+          <p class="section-aside">Studying the foundations today and preparing to put them into practice.</p>
+        </div>
+        <article class="education-card">
+          <div>
+            <h3>Bachelor of Computer Applications</h3>
+            <p>Specialization in Artificial Intelligence &amp; Machine Learning</p>
+            <p class="education-note">Galgotias University · Currently in second year · Year 1 CGPA: 8.32</p>
+          </div>
+          <span class="education-year">Expected 2028</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section learning" id="learning">
+      <div class="wrap">
+        <div class="section-top">
+          <div><p class="section-kicker">My toolkit</p><h2>Building my skills.</h2></div>
+          <p class="section-aside">A clear view of the languages I know and the skills I’m working on now.</p>
+        </div>
+        <div class="skill-group skill-group-known">
+          <div class="skill-group-heading"><p class="skill-group-title">Skills I know</p><p class="skill-group-description">My current foundations</p></div>
+          <div class="skill-grid">
+            <article class="skill-card"><span class="skill-number">01 / PROGRAMMING</span><h3>C</h3><span class="skill-status">I know C</span></article>
+            <article class="skill-card"><span class="skill-number">02 / PROGRAMMING</span><h3>C++</h3><span class="skill-status">C++ basics</span></article>
+            <article class="skill-card"><span class="skill-number">03 / WEB</span><h3>HTML</h3><span class="skill-status">I know HTML</span></article>
+            <article class="skill-card"><span class="skill-number">04 / OFFICE</span><h3>MS Excel</h3><span class="skill-status">Data entry</span></article>
+            <article class="skill-card"><span class="skill-number">05 / OFFICE</span><h3>MS Word</h3><span class="skill-status">Documents</span></article>
+          </div>
+        </div>
+        <div class="skill-group skill-group-learning">
+          <div class="skill-group-heading"><p class="skill-group-title">Learning now</p><p class="skill-group-description">Skills I’m building next</p></div>
+          <div class="skill-grid">
+            <article class="skill-card"><span class="skill-number">01 / CODE</span><h3>Python</h3><span class="skill-status">Currently learning</span></article>
+            <article class="skill-card"><span class="skill-number">02 / TOOLS</span><h3>Git</h3><span class="skill-status">Currently learning</span></article>
+            <article class="skill-card"><span class="skill-number">03 / AI</span><h3>Machine Learning</h3><span class="skill-status">Currently learning</span></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="wrap">
+        <div class="section-top">
+          <div><p class="section-kicker">Selected work</p><h2>Projects.</h2></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="section-kicker">Looking ahead</p>
+          <h2>Turning learning into practice.</h2>
+          <p>I’m strengthening my programming foundations and learning Python, Git, and machine learning as I work toward a career in software engineering and AI.</p>
+        </div>
+        <a class="button" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><div class="footer-identity"><strong>Akshat Mishra</strong><span>Instagram: @_aksxat</span></div><span>BCA (AI &amp; ML) · Software &amp; AI</span></div>
+  </footer>
+</body>
+</html>
